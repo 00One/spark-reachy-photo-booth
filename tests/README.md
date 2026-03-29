@@ -9,7 +9,7 @@ Integration tests for Spark & Reachy Photo Booth services via Kafka messaging.
 cd tests && uv sync
 
 # Start services
-docker compose up minio redpanda agent text-to-speech
+docker compose up minio kafka agent text-to-speech
 
 # Run tests (if in container, set KAFKA_BROKER_URL=kafka://redpanda:9092)
 uv run pytest -v
@@ -20,8 +20,8 @@ uv run pytest -v
 ### Start Services
 
 ```bash
-docker compose up redpanda text-to-speech  # For TTS tests
-docker compose up minio redpanda agent           # For Agent tests
+docker compose up kafka text-to-speech  # For TTS tests
+docker compose up minio kafka agent           # For Agent tests
 ```
 
 ### Run Tests
@@ -38,10 +38,10 @@ uv run pytest -m "not slow"  # Skip slow tests
 
 ```bash
 # CLI option
-uv run pytest --kafka-url kafka://redpanda:9092
+uv run pytest --kafka-url kafka://kafka:9092
 
 # Environment variable
-export KAFKA_BROKER_URL=kafka://redpanda:9092
+export KAFKA_BROKER_URL=kafka://kafka:9092
 uv run pytest
 ```
 
@@ -118,12 +118,12 @@ started = [tc for tc in ask_human_calls if tc.is_started()]
 
 **Connection refused:**
 - Ensure Kafka is running
-- Check broker URL matches your environment (localhost:19092 vs redpanda:9092)
+- Check broker URL matches your environment (localhost:9092 vs kafka:9092)
 
 **No messages received:**
 - Verify service subscribed to correct topic
-- Check Redpanda Console: http://localhost:8080
-- View topic messages: `docker exec -it redpanda rpk topic consume <topic_name>`
+- Check Kafka UI: http://localhost:8080
+- View topic messages: `docker exec -it kafka kafka-topics.sh --describe --topic <topic_name>`
 
 ## Test Markers
 

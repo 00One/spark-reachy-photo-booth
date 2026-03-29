@@ -7,7 +7,7 @@ services:
     container_name: remote-control
     image: remote-control:latest
     depends_on:
-      redpanda:
+      kafka:
         condition: service_healthy
     develop:
       watch:

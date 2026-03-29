@@ -25,14 +25,14 @@ This command will:
 - Build all Docker images
 - Start the Workmesh services
 - Launch the observability stack (LGTM)
-- Start the message broker (Redpanda)
+- Start the message broker (Kafka)
 - Enable hot-reload for development
 
 ### 2. Access the Management Interfaces
 
 Once running, you can access:
 
-- **Redpanda Console**: `http://127.0.0.1:8080` - Message broker administration and topic exploration
+- **Kafka UI**: `http://127.0.0.1:8080` - Message broker administration and topic exploration
 - **Grafana Dashboard**: `http://127.0.0.1:3000` - Full LGTM observability stack
 
 ### 3. Customize Configuration
@@ -98,7 +98,7 @@ Running this command and restarting your IDE or language server might be needed 
 Start only specific services for focused development:
 
 ```shell
-docker compose up --build --watch redpanda redpanda-console lgtm-otel service-1 service-2
+docker compose up --build --watch kafka kafka-console lgtm-otel service-1 service-2
 ```
 
 ### Filter Logs
@@ -106,7 +106,7 @@ docker compose up --build --watch redpanda redpanda-console lgtm-otel service-1 
 To see only a subset of the logs of the service you can start the services with the following command
 
 ```shell
-docker compose up --build --watch --no-attach redpanda --no-attach redpanda-console --no-attach lgtm-otel --no-attach minio
+docker compose up --build --watch --no-attach kafka --no-attach kafka-console --no-attach lgtm-otel --no-attach minio
 ```
 
 ## Debugging

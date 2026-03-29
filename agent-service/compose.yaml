@@ -10,15 +10,15 @@ services:
       test: ["CMD-SHELL", 'if stat /dev/shm/ready; then exit 0; else exit 1; fi']
       start_period: 1m
       start_interval: 5s
-    depends_on:
-      llm:
-        condition: service_healthy
-      image-generator:
-        condition: service_healthy
-      riva:
-        condition: service_healthy
-      redpanda:
-        condition: service_healthy
+      depends_on:
+        llm:
+          condition: service_healthy
+        image-generator:
+          condition: service_healthy
+        riva:
+          condition: service_healthy
+        kafka:
+          condition: service_healthy
     develop:
       watch:
         - action: rebuild

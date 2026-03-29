@@ -10,7 +10,7 @@ Start the required infrastructure services:
 
 | Service | Description |
 |---------|-------------|
-| `redpanda` | Message broker for Kafka communication |
+| `kafka` | Message broker for Kafka communication |
 
 These can be started via Docker Compose from the repository root.
 

@@ -7,11 +7,11 @@ services:
     container_name: robot-controller
     image: robot-controller:latest
     user: root
-    depends_on:
-      redpanda:
-        condition: service_healthy
-      agent:
-        condition: service_healthy
+     depends_on:
+       kafka:
+         condition: service_healthy
+       agent:
+         condition: service_healthy
     develop:
       watch:
         - action: rebuild

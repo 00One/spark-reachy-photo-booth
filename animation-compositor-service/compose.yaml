@@ -6,11 +6,11 @@ services:
     restart: unless-stopped
     container_name: animation-compositor
     image: animation-compositor:latest
-    depends_on:
-      robot-controller:
-        condition: service_healthy
-      redpanda:
-        condition: service_healthy
+     depends_on:
+       robot-controller:
+         condition: service_healthy
+       kafka:
+         condition: service_healthy
     develop:
       watch:
         - action: rebuild

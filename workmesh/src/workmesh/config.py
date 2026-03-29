@@ -23,8 +23,8 @@ LOG_LEVELS = {
 def _default_broker_url():
     # Check for /.dockerenv as a common indicator of running in Docker
     if os.path.exists("/.dockerenv"):
-        return "kafka://redpanda:9092"
-    return "kafka://localhost:19092"
+        return "kafka://kafka:9092"
+    return "kafka://localhost:9092"
 
 
 class OffsetType(str, Enum):

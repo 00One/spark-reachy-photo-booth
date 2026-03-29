@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 services:
-  tracker:
-    restart: unless-stopped
-    container_name: tracker
-    image: tracker:latest
-    depends_on:
-      redpanda:
-        condition: service_healthy
+   tracker:
+     restart: unless-stopped
+     container_name: tracker
+     image: tracker:latest
+     depends_on:
+       kafka:
+         condition: service_healthy
     develop:
       watch:
         - action: rebuild

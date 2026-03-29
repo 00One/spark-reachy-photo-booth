@@ -7,7 +7,7 @@ services:
     container_name: text-to-speech
     image: text-to-speech:latest
     depends_on:
-      redpanda:
+      kafka:
         condition: service_healthy
     develop:
       watch:

@@ -69,5 +69,6 @@
   "launches": {
     "Build app": "Build app",
     "Run app": "Run app"
-  }
+  },
+  "snyk.advanced.autoSelectOrganization": true
 }

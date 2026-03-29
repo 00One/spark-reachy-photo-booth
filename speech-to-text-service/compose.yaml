@@ -9,7 +9,7 @@ services:
     depends_on:
       riva:
         condition: service_healthy
-      redpanda:
+      kafka:
         condition: service_healthy
     develop:
       watch:

@@ -46,12 +46,12 @@ The licenses of the npm dependencies are available [here](./ui-frontend/THIRDPAR
 |-----------|-------|---------|
 | UV Python Packager | `ghcr.io/astral-sh/uv` | https://docs.astral.sh/uv/ |
 
-### Redpanda Registry (docker.redpanda.com)
+### Apache Kafka Registry (docker.io)
 
 | Container | Image | Website |
 |-----------|-------|---------|
-| Redpanda | `docker.redpanda.com/redpandadata/redpanda` | https://redpanda.com/ |
-| Redpanda Console | `docker.redpanda.com/redpandadata/console` | https://redpanda.com/ |
+| Kafka | `bitnami/kafka` | https://hub.docker.com/r/bitnami/kafka |
+| Kafka UI | `provectuslabs/kafka-ui` | https://hub.docker.com/r/provectuslabs/kafka-ui |
 
 ### Model
 

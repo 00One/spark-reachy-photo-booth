@@ -18,3 +18,9 @@ docker-compose.override.yaml
 assets/*
 !assets/.gitkeep
 logs/
+.vscode
+.prettierrc
+.python-version
+.*
+.env.example
+docker-compose.yaml.backup

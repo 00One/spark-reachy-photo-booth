@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 services:
-  ui-server:
-    restart: unless-stopped
-    container_name: ui-server
-    image: ui-server:latest
-    depends_on:
-      redpanda:
-        condition: service_healthy
+   ui-server:
+     restart: unless-stopped
+     container_name: ui-server
+     image: ui-server:latest
+     depends_on:
+       kafka:
+         condition: service_healthy
     develop:
       watch:
         - action: rebuild

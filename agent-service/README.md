@@ -12,7 +12,7 @@ Start the required infrastructure services:
 
 | Service | Description |
 |---------|-------------|
-| `redpanda` | Message broker for Kafka communication |
+| `kafka` | Message broker for Kafka communication |
 | `llm` | LLM inference service |
 | `image-generator` | Image generation service (FLUX.1-Kontext) |
 | `riva` | NVIDIA Riva ASR service |

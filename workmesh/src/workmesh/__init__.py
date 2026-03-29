@@ -37,7 +37,7 @@ from .protobuf_utils import (
 from .service import Service, Topic, produces, subscribe
 from .service_executor import ServiceExecutor
 
-# Note: Please add the topics also in the `redpanda-console` config in
+# Note: Please add the topics also in the `kafka-console` config in
 #      `docker-compose.yaml` under `protobuf` so that the console can
 #       deserialize the messages.
 # Note: Define your topics in alphabetical order.

@@ -19,7 +19,7 @@ services:
     depends_on:
       robot-controller:
         condition: service_healthy
-      redpanda:
+      kafka:
         condition: service_healthy
       agent:
         condition: service_healthy
